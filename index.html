@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Tas Azima - Diskon</title>
+    <style>
+        /* Gaya umum untuk meniru latar belakang, font, dan tata letak */
+        body {
+            /* Warna latar belakang pink lembut dan gradien (meniru tampilan Canva) */
+            background: linear-gradient(to top, #fce4ec 0%, #f8bbd0 100%);
+            font-family: Arial, sans-serif; /* Ganti dengan font yang lebih mirip jika tersedia */
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            color: #333;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden; /* Mencegah scroll horizontal */
+        }
+
+        /* Container utama untuk poster */
+        .poster-container {
+            width: 100%;
+            max-width: 400px; /* Ukuran yang ideal untuk tampilan HP/vertikal */
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Judul Toko */
+        .header h1 {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #000;
+            margin-bottom: 0;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            font-size: 1em;
+            color: #000;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Latar Belakang Garis (ilustrasi tas) */
+        .overlay-bag {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            opacity: 0.15; /* Tingkat transparansi */
+            pointer-events: none;
+            /* Placeholder untuk tas garis-garis */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="400"><path d="M50 100 L250 100 L230 350 L70 350 Z" fill="none" stroke="black" stroke-width="2"/><path d="M10 50 C10 10, 290 10, 290 50 L250 100 L50 100 Z" fill="none" stroke="black" stroke-width="2"/><circle cx="50" cy="50" r="40" fill="none" stroke="black" stroke-width="2"/></svg>');
+            background-repeat: no-repeat;
+            background-size: contain;
+            background-position: center top;
+            transform: scale(1.5); /* Sesuaikan ukuran garis */
+        }
+
+        /* Area Gambar Tas Produk */
+        .product-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+            position: relative;
+            z-index: 10; /* Pastikan gambar berada di atas overlay */
+        }
+
+        .img-wrapper {
+            position: relative;
+            border-radius: 50%;
+            overflow: hidden;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto;
+            border: 3px solid white; /* Border putih pada foto */
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Penempatan gambar agar mirip dengan desain */
+        .img-wrapper.top-left { grid-column: 1 / 2; grid-row: 1 / 2; margin-left: auto; }
+        .img-wrapper.top-right { grid-column: 2 / 3; grid-row: 1 / 2; margin-right: auto; }
+        .img-wrapper.mid-center { grid-column: 1 / 3; grid-row: 2 / 3; margin: 0 auto; transform: translateY(-30px); }
+        .img-wrapper.bottom-right { grid-column: 2 / 3; grid-row: 3 / 4; margin-right: auto; transform: translateY(-60px); }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Area Diskon */
+        .discount-info {
+            text-align: left;
+            margin-top: 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .discount-info h2 {
+            font-size: 3em;
+            color: #000;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .discount-info p {
+            font-size: 1.2em;
+            margin-top: 5px;
+            color: #000;
+        }
+
+        /* Ilustrasi Tas Belanja dan Model (sangat sulit dibuat dengan CSS murni) */
+        .illustration {
+            position: absolute;
+            bottom: 20px;
+            right: 0;
+            width: 90%;
+            height: auto;
+            z-index: 5; /* Di bawah teks, tapi di atas latar belakang */
+            opacity: 0.85; /* Sedikit transparan */
+            pointer-events: none;
+        }
+
+        /* Area Sosial Media */
+        .social-media {
+            margin-top: 10px;
+            padding-top: 20px;
+            text-align: right;
+            position: relative;
+            z-index: 10;
+        }
+
+        .social-media p {
+            font-size: 0.9em;
+            margin: 5px 0;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+        <div class="overlay-bag"></div>
+
+        <div class="header">
+            <h1>TOKO TAS AZIMA</h1>
+            <p>QUALITY IN EVERY DESIGN</p>
+        </div>
+        
+        <div class="product-images">
+            <div class="img-wrapper top-left">
+                <img src="[URL_GAMBAR_ANDA_1]" alt="Tas Produk 1">
+            </div>
+
+            <div class="img-wrapper top-right">
+                <img src="[URL_GAMBAR_ANDA_2]" alt="Tas Produk 2">
+            </div>
+
+            <div class="img-wrapper mid-center">
+                <img src="[URL_GAMBAR_ANDA_3]" alt="Tas Produk 3">
+            </div>
+            
+            <div class="img-wrapper bottom-right">
+                <img src="[URL_GAMBAR_ANDA_4]" alt="Tas Produk 4">
+            </div>
+        </div>
+        
+        <div class="discount-info">
+            <h2>DISKON</h2>
+            <h2>25%</h2>
+            <p>05-10 September</p>
+            <p>**2025**</p>
+        </div>
+        
+        <div class="illustration">
+             <img src="[URL_ILLUSTRASI_MODEL]" alt="Ilustrasi Model dan Tas Belanja" style="width: 100%; height: auto; display: block;">
+        </div>
+
+        <div class="social-media">
+            <p>f **azima_storerall**</p>
+            <p>@ **azima_store**</p>
+        </div>
+    </div>
+</body>
+</html>
